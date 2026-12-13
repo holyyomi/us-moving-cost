@@ -140,7 +140,7 @@ async def main():
                     const v = num(cells[1].textContent);
                     const t = cells[1].textContent.trim();
                     if (tr.classList.contains('total')) total = v;
-                    else if (/^\$[\d,]+$/.test(t)) { sum += v; items++; }
+                    else if (/^[$][0-9,]+$/.test(t)) { sum += v; items++; }
                   });
                   return {sum, total, items};
                 }''')

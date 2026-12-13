@@ -800,8 +800,13 @@
     // big estimate
     $('est-low').textContent = money(r.options.full.low);
     $('est-high').textContent = money(r.options.full.high);
+    var extras = [];
+    if (state.options.packing) extras.push('full packing');
+    if (state.options.auto) extras.push('car shipping');
+    if (state.options.storage) extras.push('1 month storage');
+    var extraTxt = extras.length ? ', including ' + extras.join(' and ') : '';
     $('est-sub').innerHTML = '<b>' + r.homeLabel + '</b>, ' + r.miles.toLocaleString('en-US') +
-      ' miles, ' + (r.season === 'peak' ? 'peak season' : 'off-peak') +
+      ' miles, ' + (r.season === 'peak' ? 'peak season' : 'off-peak') + extraTxt +
       '. Plan for about <b>' + money(r.options.full.mid) + '</b> in the middle of the range.';
     var note = r.band.key === 'local'
       ? 'Under 50 miles most crews bill hourly: ' + r.crewLabel + '. Ask for a 2-hour minimum in writing.'
